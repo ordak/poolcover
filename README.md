@@ -33,10 +33,12 @@ poolcover/
 │       └── prc1_poc/           # Archived PRC-1 BLE HID pairing & button-press POC
 │
 ├── reference/                  # Shared vendor datasheets, measurements, & photos
-│   ├── vingli/                 # VINGLI reel docs & photos
-│   ├── motor_my1016z/          # MY1016Z motor spec, hole-pattern PDFs, & photos
-│   ├── battery_adapter/        # Battery adapter specs & photos
-│   └── m5atom_prc1/            # M5Atom Lite & PRC-1 remote reference notes
+│   ├── system/
+│   │   └── vingli/             # VINGLI reel docs & photos
+│   └── pod/
+│       ├── motor_my1016z/      # MY1016Z motor spec, hole-pattern PDFs, & photos
+│       ├── battery_adapter/    # Battery adapter specs & photos
+│       └── m5atom_prc1/        # M5Atom Lite & PRC-1 remote reference notes
 │
 └── tools/                      # Cross-cutting tooling & test infrastructure
     └── hil_tester/             # Back-to-back M5Atom hardware-in-the-loop fixture & runner
