@@ -1,0 +1,7 @@
+load("//tools/bazel:pio.bzl", "pio_firmware")
+
+pio_firmware(
+    name = "firmware",
+    env = "m5stack-atom",
+    srcs = glob(["src/**"]),
+)

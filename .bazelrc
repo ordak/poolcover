@@ -1,0 +1,10 @@
+# C++17 for host libraries and unit tests
+build --cxxopt=-std=c++17
+build --host_cxxopt=-std=c++17
+
+# Allow local PlatformIO actions to find `pio` in ~/.local/bin and reuse ~/.platformio cache
+build --action_env=PATH
+build --action_env=HOME
+
+# Show test output on failure
+test --test_output=errors
