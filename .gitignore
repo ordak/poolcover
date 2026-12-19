@@ -1,2 +1,22 @@
+# PlatformIO / IDE
 .pio/
 .vscode/
+.DS_Store
+
+# Python / pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# FreeCAD backups
+*.FCBak
+*.FCStd1
+
+# Raw FEM solver scratch / mesh outputs (keep curated summaries & renders)
+spooles.out
+*.frd
+*.inp
+*.dat
+*.cvg
+*.sta
