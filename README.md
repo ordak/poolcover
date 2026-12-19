@@ -45,5 +45,5 @@ poolcover/
 ```
 
 ## Quick Links
-- **M5Atom Firmware Interface Spec:** [pod/firmware/m5atom/INTERFACE.md](pod/firmware/m5atom/INTERFACE.md)
+- **Pod Electrical & Firmware Interface Spec:** [pod/INTERFACE.md](pod/INTERFACE.md)
 - **PRC-1 BLE Proof of Concept:** [pod/firmware/prc1_poc/src/main.cpp](pod/firmware/prc1_poc/src/main.cpp)
