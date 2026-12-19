@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+BAZEL_BIN="$(command -v bazel || echo "$HOME/.local/bin/bazel")"
+if [ ! -x "$BAZEL_BIN" ]; then
+    echo "pre-push: bazel not found in PATH or $HOME/.local/bin/bazel" >&2
+    exit 1
+fi
+
+echo "==> pre-push: running bazel test //..."
+rc=0
+"$BAZEL_BIN" test //... || rc=$?
+if [ "$rc" -ne 0 ] && [ "$rc" -ne 4 ]; then
+    echo "pre-push: bazel test failed (exit $rc). Push aborted." >&2
+    exit "$rc"
+fi
+
+echo "==> pre-push: running bazel build //..."
+"$BAZEL_BIN" build //...
+echo "==> pre-push: all checks passed!"

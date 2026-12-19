@@ -1,0 +1,59 @@
+name: Presubmit CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache PlatformIO toolchains & packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ runner.os }}-${{ hashFiles('**/platformio.ini') }}
+          restore-keys: |
+            pio-${{ runner.os }}-
+
+      - name: Cache Bazel repository & disk cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/bazel-disk
+            ~/.cache/bazel-repo
+          key: bazel-${{ runner.os }}-${{ hashFiles('.bazelversion', 'MODULE.bazel.lock') }}
+          restore-keys: |
+            bazel-${{ runner.os }}-
+
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+
+      - name: Install Bazelisk
+        run: |
+          mkdir -p ~/.local/bin
+          curl -fsSL https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64 -o ~/.local/bin/bazel
+          chmod +x ~/.local/bin/bazel
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Run Bazel tests
+        run: |
+          rc=0
+          bazel test --disk_cache=~/.cache/bazel-disk --repository_cache=~/.cache/bazel-repo //... || rc=$?
+          # Exit code 4 = no test targets defined yet; fail on any real error/test failure
+          if [ "$rc" -ne 0 ] && [ "$rc" -ne 4 ]; then
+            exit "$rc"
+          fi
+
+      - name: Build all Bazel targets (including ESP32 firmware)
+        run: bazel build --disk_cache=~/.cache/bazel-disk --repository_cache=~/.cache/bazel-repo //...
