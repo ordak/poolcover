@@ -45,5 +45,9 @@ poolcover/
 ```
 
 ## Quick Links
+- **System Spec, Rationale & BOM (`v6`):** [system/spec.md](system/spec.md) · [system/design_rationale.md](system/design_rationale.md) · [system/bom.md](system/bom.md)
+- **Master FreeCAD Assembly (`v6`):** [system/cad/pool_cover_reel_drive_v6_crown.FCStd](system/cad/pool_cover_reel_drive_v6_crown.FCStd) · [build_v6_crown_drive.py](system/cad/build_v6_crown_drive.py)
+- **FEM Summaries:** [system/fem/README.md](system/fem/README.md) · [pod/fem/README.md](pod/fem/README.md)
+- **Motor Pod Spec, Rationale & BOM:** [pod/spec.md](pod/spec.md) · [pod/design_rationale.md](pod/design_rationale.md) · [pod/bom.md](pod/bom.md)
 - **Pod Electrical & Firmware Interface Spec:** [pod/INTERFACE.md](pod/INTERFACE.md)
 - **PRC-1 BLE Proof of Concept:** [pod/firmware/prc1_poc/src/main.cpp](pod/firmware/prc1_poc/src/main.cpp)
