@@ -23,3 +23,6 @@ spooles.out
 *.dat
 *.cvg
 *.sta
+
+# Generated ontology visualization outputs (recreate via `bazel run //ontology/viz`)
+ontology/viz/out/

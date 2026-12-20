@@ -1,0 +1,56 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
+
+py_library(
+    name = "generate_lib",
+    srcs = ["generate.py"],
+    deps = ["@pypi//rdflib"],
+)
+
+# Default target: `bazel run //ontology/viz` generates rolled-up TTL, interactive HTML, and Mermaid
+py_binary(
+    name = "viz",
+    srcs = ["generate.py"],
+    main = "generate.py",
+    args = ["--format=all"],
+    deps = ["@pypi//rdflib"],
+)
+
+py_binary(
+    name = "rollup_ttl",
+    srcs = ["generate.py"],
+    main = "generate.py",
+    args = ["--format=ttl"],
+    deps = ["@pypi//rdflib"],
+)
+
+py_binary(
+    name = "html",
+    srcs = ["generate.py"],
+    main = "generate.py",
+    args = ["--format=html"],
+    deps = ["@pypi//rdflib"],
+)
+
+py_binary(
+    name = "mermaid",
+    srcs = ["generate.py"],
+    main = "generate.py",
+    args = ["--format=mermaid"],
+    deps = ["@pypi//rdflib"],
+)
+
+py_test(
+    name = "viz_smoke_test",
+    srcs = ["smoke_test.py"],
+    main = "smoke_test.py",
+    data = [
+        "//ontology:schema.ttl",
+        "//existing:all_files",
+        "//requirements:all_files",
+        "//solutions:all_files",
+    ],
+    deps = [
+        ":generate_lib",
+        "@pypi//rdflib",
+    ],
+)
