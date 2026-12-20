@@ -118,6 +118,22 @@ pc:ArchivedRevisionShape a sh:NodeShape ;
     ] .
 
 # =============================================================================
+# Subsystem Shape (aligned with s4syst:System)
+# =============================================================================
+pc:SubsystemShape a sh:NodeShape ;
+    sh:targetClass pc:Subsystem ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:message "Every pc:Subsystem must have an rdfs:label." ;
+    ] ;
+    sh:property [
+        sh:path pc:summary ;
+        sh:minCount 1 ;
+        sh:message "Every pc:Subsystem must have a pc:summary." ;
+    ] .
+
+# =============================================================================
 # Verification Shape
 # =============================================================================
 pc:VerificationShape a sh:NodeShape ;

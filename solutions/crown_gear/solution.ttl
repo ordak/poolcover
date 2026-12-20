@@ -1,4 +1,5 @@
 @prefix pc:   <https://ordak.github.io/poolcover/ontology#> .
+@prefix ex:   <https://ordak.github.io/poolcover/existing#> .
 @prefix req:  <https://ordak.github.io/poolcover/requirements#> .
 @prefix sol:  <https://ordak.github.io/poolcover/solutions/crown_gear#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -32,9 +33,37 @@ sol:RevV6 a pc:LiveRevision ;
     pc:minSafetyFactor "1.80"^^xsd:decimal ;
     pc:podMassKg "4.9"^^xsd:decimal ;
     pc:printVolumeCm3 "4785"^^xsd:integer ;
+    pc:hasSubsystem sol:V6_OutdoorFrame, sol:V6_IndoorDrivePod, sol:V6_ElectronicsCartridge ;
     pc:hasVerification
         sol:V6_REQ001, sol:V6_REQ002, sol:V6_REQ003, sol:V6_REQ004,
         sol:V6_REQ005, sol:V6_REQ006, sol:V6_REQ007, sol:V6_REQ008 .
+
+# =============================================================================
+# Subsystems & Interfaces (aligned with ETSI SAREF4SYST s4syst:)
+# =============================================================================
+
+sol:V6_OutdoorFrame a pc:Subsystem ;
+    rdfs:label "Outdoor Frame & 55T Crown Gear Module"@en ;
+    pc:summary "Permanent poolside 1 in 6063-T5 aluminum portal frame, blind-socket ASA fittings with integral & drop-in anti-crush blocks, 55T ASA crown gear + shroud, twin S608-2RS backup thrust rollers, PTFE bushing, quick-release handwheel adapter, and 316 SS v6 docking hardware."@en ;
+    pc:specRef "solutions/crown_gear/rev_v6/spec.md" ;
+    pc:bomPath "solutions/crown_gear/rev_v6/bom.md" ;
+    pc:connectsToInterface ex:VingliEndStub, ex:VingliAxisHeight, ex:VingliFactoryHandwheel ;
+    pc:connectsToSystem ex:ConcretePoolDeck, sol:V6_IndoorDrivePod .
+
+sol:V6_IndoorDrivePod a pc:Subsystem ;
+    rdfs:label "Removable Indoor Drive Pod"@en ;
+    pc:summary "Removable ABS drive pod housing the MY1016Z gearmotor (bolted bottom cradle hatch), 11T ABS spur pinion + 6004-2RS straddle bearing, Ridgid 18V battery shelf & 6-hole mount, POWERTEC 4002 latches with interior SS backing plates, and 0-deg cylindrical steel-pin sockets."@en ;
+    pc:specRef "solutions/crown_gear/rev_v6/pod/spec.md" ;
+    pc:bomPath "solutions/crown_gear/rev_v6/pod/bom.md" ;
+    pc:femSummaryPath "solutions/crown_gear/rev_v6/pod/fem/README.md" ;
+    pc:hasSubsystem sol:V6_ElectronicsCartridge ;
+    pc:connectsToSystem ex:Ridgid18VBattery, sol:V6_OutdoorFrame .
+
+sol:V6_ElectronicsCartridge a pc:Subsystem ;
+    rdfs:label "Modular Slide-In Electronics Cartridge"@en ;
+    pc:summary "Conformal L-shaped skeletonized ABS sled with wire-free front service door housing M5Stack ATOM Lite, Cytron MD20A, DFR0831 5V buck, power-latch/Vbat circuitry, 30A fuse holder, and WAGO clamps."@en ;
+    pc:usesShared "shared/INTERFACE.md" ;
+    pc:connectsToSystem sol:V6_IndoorDrivePod .
 
 sol:V6_REQ001 a pc:Verification ;
     pc:forRequirement req:REQ_001 ;

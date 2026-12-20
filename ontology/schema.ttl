@@ -1,28 +1,34 @@
-@prefix pc:   <https://ordak.github.io/poolcover/ontology#> .
-@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix owl:  <http://www.w3.org/2002/07/owl#> .
-@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix pc:      <https://ordak.github.io/poolcover/ontology#> .
+@prefix s4syst:  <https://saref.etsi.org/saref4syst/> .
+@prefix oslc_rm: <http://open-services.net/ns/rm#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 <https://ordak.github.io/poolcover/ontology> a owl:Ontology ;
     rdfs:label "Pool Cover Motorized Reel Drive Systems Ontology"@en ;
-    rdfs:comment "Lightweight RDFS/OWL vocabulary separating (1) prior-existing context, (2) solution-agnostic system requirements, and (3) competing drivetrain solutions & revisions."@en .
+    rdfs:comment "Lightweight RDFS/OWL facade separating (1) prior-existing context, (2) solution-agnostic requirements, and (3) competing solutions, subsystems & revisions—aligned with ETSI SAREF4SYST (s4syst:), OASIS OSLC RM (oslc_rm:), and W3C PROV-O (prov:)."@en .
 
 # =============================================================================
-# Pillar 1: Prior-Existing Physical Context (Immutable World)
+# Pillar 1: Prior-Existing Physical Context (aligned with s4syst:)
 # =============================================================================
 pc:ExistingEntity a owl:Class ;
+    rdfs:subClassOf s4syst:System ;
     rdfs:label "Prior-Existing Entity"@en ;
-    rdfs:comment "A pre-existing physical artifact, environment, or tool that solutions must interface with or fit within."@en .
+    rdfs:comment "A pre-existing physical system, artifact, environment, or tool that solutions must interface with or fit within."@en .
 
 pc:PhysicalInterface a owl:Class ;
+    rdfs:subClassOf s4syst:ConnectionPoint ;
     rdfs:label "Physical Interface"@en ;
-    rdfs:comment "A concrete mechanical, dimensional, or environmental interface exposed by a prior-existing entity."@en .
+    rdfs:comment "A concrete mechanical, dimensional, electrical, or environmental connection point exposed by a system or prior-existing entity."@en .
 
 # =============================================================================
-# Pillar 2: Solution-Agnostic System Requirements
+# Pillar 2: Solution-Agnostic System Requirements (aligned with oslc_rm:)
 # =============================================================================
 pc:Requirement a owl:Class ;
+    rdfs:subClassOf oslc_rm:Requirement ;
     rdfs:label "System Requirement"@en ;
     rdfs:comment "A solution-agnostic functional, safety, structural, or usability requirement."@en .
 
@@ -33,7 +39,7 @@ pc:P1 a pc:Priority ; rdfs:label "P1 (High Priority)"@en .
 pc:P2 a pc:Priority ; rdfs:label "P2 (Nice-to-Have)"@en .
 
 # =============================================================================
-# Pillar 3: Competing Solutions & Revision History
+# Pillar 3: Competing Solutions, Subsystems & Revisions (s4syst: + prov:)
 # =============================================================================
 pc:Solution a owl:Class ;
     rdfs:label "Drivetrain Solution"@en ;
@@ -47,7 +53,9 @@ pc:Archived  a pc:SolutionStatus ; rdfs:label "Archived / Shelved"@en .
 pc:Rejected  a pc:SolutionStatus ; rdfs:label "Rejected"@en .
 
 pc:Revision a owl:Class ;
-    rdfs:label "Solution Revision"@en .
+    rdfs:subClassOf s4syst:System, prov:Entity ;
+    rdfs:label "Solution Revision"@en ;
+    rdfs:comment "A versioned system configuration of a Solution (modeled as both an s4syst:System and a prov:Entity)."@en .
 
 pc:LiveRevision a owl:Class ;
     rdfs:subClassOf pc:Revision ;
@@ -59,6 +67,11 @@ pc:ArchivedRevision a owl:Class ;
     rdfs:label "Archived Revision"@en ;
     rdfs:comment "A historical solution iteration pruned from HEAD but preserved in git history via pc:gitCommit."@en .
 
+pc:Subsystem a owl:Class ;
+    rdfs:subClassOf s4syst:System ;
+    rdfs:label "Subsystem"@en ;
+    rdfs:comment "A modular physical or logical sub-assembly within a Solution Revision (e.g., OutdoorFrame, IndoorDrivePod, ElectronicsCartridge)."@en .
+
 pc:Readiness a owl:Class ;
     rdfs:label "Revision Readiness"@en .
 pc:Concept      a pc:Readiness ; rdfs:label "Concept / Sizing"@en .
@@ -66,9 +79,10 @@ pc:InProgress   a pc:Readiness ; rdfs:label "In-Progress CAD/FEM"@en .
 pc:ReadyToPrint a pc:Readiness ; rdfs:label "Ready to Print / Build"@en .
 
 # =============================================================================
-# Verification & Trade-Study Evidence
+# Verification & Trade-Study Evidence (aligned with prov:Activity)
 # =============================================================================
 pc:Verification a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
     rdfs:label "Requirement Verification"@en ;
     rdfs:comment "Links a Solution Revision to a Requirement with status and supporting evidence."@en .
 
@@ -81,16 +95,52 @@ pc:Failed    a pc:VerificationStatus ; rdfs:label "Failed"@en .
 pc:Waived    a pc:VerificationStatus ; rdfs:label "Waived"@en .
 
 # =============================================================================
-# Properties
+# Properties (Aligned to s4syst:, oslc_rm:, and prov:)
 # =============================================================================
 pc:id                a owl:DatatypeProperty ; rdfs:range xsd:string .
 pc:summary           a owl:DatatypeProperty ; rdfs:range xsd:string .
 pc:metric            a owl:DatatypeProperty ; rdfs:range xsd:string .
 pc:value             a owl:DatatypeProperty ; rdfs:range xsd:string .
 pc:priority          a owl:ObjectProperty   ; rdfs:domain pc:Requirement ; rdfs:range pc:Priority .
-pc:constrainedBy     a owl:ObjectProperty   ; rdfs:domain pc:Requirement ; rdfs:range pc:ExistingEntity .
-pc:hasInterface      a owl:ObjectProperty   ; rdfs:domain pc:ExistingEntity ; rdfs:range pc:PhysicalInterface .
 
+# OSLC RM requirement relationships
+pc:constrainedBy     a owl:ObjectProperty ;
+    rdfs:subPropertyOf oslc_rm:constrainedBy ;
+    rdfs:domain pc:Requirement ;
+    rdfs:range pc:ExistingEntity .
+
+pc:satisfiedBy       a owl:ObjectProperty ;
+    rdfs:subPropertyOf oslc_rm:satisfiedBy ;
+    rdfs:domain pc:Requirement ;
+    rdfs:range pc:Revision .
+
+pc:validatedBy       a owl:ObjectProperty ;
+    rdfs:subPropertyOf oslc_rm:validatedBy ;
+    rdfs:domain pc:Requirement ;
+    rdfs:range pc:Verification .
+
+# SAREF4SYST system / subsystem / interface topology
+pc:hasSubsystem      a owl:ObjectProperty ;
+    rdfs:subPropertyOf s4syst:hasSubSystem ;
+    rdfs:domain s4syst:System ;
+    rdfs:range pc:Subsystem .
+
+pc:hasInterface      a owl:ObjectProperty ;
+    rdfs:subPropertyOf s4syst:hasConnectionPoint ;
+    rdfs:domain s4syst:System ;
+    rdfs:range pc:PhysicalInterface .
+
+pc:connectsToInterface a owl:ObjectProperty ;
+    rdfs:subPropertyOf s4syst:connectsAt ;
+    rdfs:domain s4syst:System ;
+    rdfs:range pc:PhysicalInterface .
+
+pc:connectsToSystem  a owl:ObjectProperty ;
+    rdfs:subPropertyOf s4syst:connectedTo ;
+    rdfs:domain s4syst:System ;
+    rdfs:range s4syst:System .
+
+# Solution & revision provenance (PROV-O)
 pc:status            a owl:ObjectProperty   ; rdfs:domain pc:Solution ; rdfs:range pc:SolutionStatus .
 pc:drivetrainType    a owl:DatatypeProperty ; rdfs:domain pc:Solution ; rdfs:range xsd:string .
 pc:hasLiveRevision   a owl:ObjectProperty   ; rdfs:domain pc:Solution ; rdfs:range pc:LiveRevision .
@@ -99,7 +149,16 @@ pc:hasArchivedRevision a owl:ObjectProperty ; rdfs:domain pc:Solution ; rdfs:ran
 pc:revNumber         a owl:DatatypeProperty ; rdfs:domain pc:Revision ; rdfs:range xsd:string .
 pc:readiness         a owl:ObjectProperty   ; rdfs:domain pc:LiveRevision ; rdfs:range pc:Readiness .
 pc:gitCommit         a owl:DatatypeProperty ; rdfs:domain pc:ArchivedRevision ; rdfs:range xsd:string .
-pc:supersededBy      a owl:ObjectProperty   ; rdfs:domain pc:ArchivedRevision ; rdfs:range pc:Revision .
+
+pc:wasRevisionOf     a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasRevisionOf ;
+    rdfs:domain pc:Revision ;
+    rdfs:range pc:Revision .
+
+pc:supersededBy      a owl:ObjectProperty ;
+    owl:inverseOf pc:wasRevisionOf ;
+    rdfs:domain pc:ArchivedRevision ;
+    rdfs:range pc:Revision .
 
 # Repo-relative file path properties (checked on disk by ontology/validate.py)
 pc:repoPath          a owl:DatatypeProperty ; rdfs:range xsd:string .
