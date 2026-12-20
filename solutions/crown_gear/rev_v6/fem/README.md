@@ -18,7 +18,7 @@ Static structural FEM simulations were run in **FreeCAD + Gmsh + CalculiX (`ccx`
 | Component & Case | Nodes | Real Peak von Mises | Equiv. Strain | Max Displacement | Axial Sep (`-dY`) | Yield Limit | SF @ 100 N·m | SF @ 50 N·m | Verdict |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | **`MY1016Z_SteelShaft`** *(cantilever)* | 10,503 | **117.4 MPa** *(keyway corner; 75–80 root)* | 0.056% | **0.034 mm** | — | 350–450 MPa | **3.0–3.8×** | **6.0–7.6×** | **PASS** |
-| **`Pinion_11T_Spur_ABS`** *(see [pod/fem](../../pod/fem/README.md))* | 59,025 | **19.1 MPa** *(tooth root fillet)* | 0.87% | **0.168 mm** | — | 35–45 MPa (XY) | **1.8–2.4×** | **3.7–4.7×** | **PASS** |
+| **`Pinion_11T_Spur_ABS`** *(see [pod/fem](../pod/fem/README.md))* | 59,025 | **19.1 MPa** *(tooth root fillet)* | 0.87% | **0.168 mm** | — | 35–45 MPa (XY) | **1.8–2.4×** | **3.7–4.7×** | **PASS** |
 | **`CrownGear` A:** 24 mm spokes, unsupported | 111,008 | **39.3 MPa** *(P99.9 = 26.1)* | 1.87% | **7.44 mm** | **−7.20 mm** | ~40 MPa (XY) | **1.0×** | 2.0× | **FAIL (skips)** |
 | **`CrownGear` B:** 24 mm spokes + rear roller | 109,862 | **33.3 MPa** *(P99.9 = 14.0)* | 1.59% | **1.40 mm** | **−0.077 mm** | ~40 MPa (XY) | **1.2×** | 2.4× | **MARGINAL** |
 | **`CrownGear` C:** **32 mm filleted spokes + rear roller** | 116,942 | **17.7 MPa** *(P99.9 = 10.7)* | 0.84% | **0.655 mm** | **−0.074 mm** | ~40 MPa (XY) | **2.3×** | **4.5×** | **PASS** |

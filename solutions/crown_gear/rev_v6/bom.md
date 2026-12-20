@@ -1,8 +1,8 @@
 # System Bill of Materials (BOM) — `v6`
 
-This document covers the **permanent outdoor module** (`Outdoor_Frame_and_CrownGear_ASA`), structural aluminum, filament, and rolls up the indoor drive pod BOM from [pod/bom.md](../pod/bom.md).
+This document covers the **permanent outdoor module** (`Outdoor_Frame_and_CrownGear_ASA`), structural aluminum, filament, and rolls up the indoor drive pod BOM from [pod/bom.md](pod/bom.md).
 
-> **Sourcing Strategy (Hybrid US/Imperial):** All permanent outdoor pool-deck fasteners exposed to chlorinated air are specified in **marine `316` (`A4`) stainless steel** (ordered online from McMaster-Carr, BoltDepot, or HomeDepot.com) with nickel/marine anti-seize on all threads. Indoor pod fasteners use standard `18-8` (`304`) stainless steel (see [pod/bom.md](../pod/bom.md)).
+> **Sourcing Strategy (Hybrid US/Imperial):** All permanent outdoor pool-deck fasteners exposed to chlorinated air are specified in **marine `316` (`A4`) stainless steel** (ordered online from McMaster-Carr, BoltDepot, or HomeDepot.com) with nickel/marine anti-seize on all threads. Indoor pod fasteners use standard `18-8` (`304`) stainless steel (see [pod/bom.md](pod/bom.md)).
 
 ---
 
@@ -56,4 +56,4 @@ This document covers the **permanent outdoor module** (`Outdoor_Frame_and_CrownG
 ---
 
 ## 5. Sub-Assembly BOM Rollup
-- **Indoor Drive Pod, Motor, Battery, Latches, ABS Filament & Electronics:** See [pod/bom.md](../pod/bom.md).
+- **Indoor Drive Pod, Motor, Battery, Latches, ABS Filament & Electronics:** See [pod/bom.md](pod/bom.md).

@@ -1,9 +1,9 @@
 # Motor Pod Specification (`Indoor_Vertical_Pod_ABS`)
 
-**Master CAD Assembly:** [system/cad/pool_cover_reel_drive_v6_crown.FCStd](../system/cad/pool_cover_reel_drive_v6_crown.FCStd)  
-**Parametric Builder:** [system/cad/build_v6_crown_drive.py](../system/cad/build_v6_crown_drive.py)  
-**Electrical & Firmware Interface (PoR):** [pod/INTERFACE.md](INTERFACE.md)  
-**Vendor References:** [MY1016Z Motor](../reference/pod/motor_my1016z/MY1016Z_24V_250W_75RPM_spec_and_cad_check.md), [Battery Adapter Photos](../reference/pod/battery_adapter/photos/)
+**Master CAD Assembly:** [cad/pool_cover_reel_drive_v6_crown.FCStd](../cad/pool_cover_reel_drive_v6_crown.FCStd)  
+**Parametric Builder:** [cad/build_v6_crown_drive.py](../cad/build_v6_crown_drive.py)  
+**Electrical & Firmware Interface (PoR):** [shared/INTERFACE.md](../../../../shared/INTERFACE.md)  
+**Vendor References:** [MY1016Z Motor](../../../../reference/pod/motor_my1016z/MY1016Z_24V_250W_75RPM_spec_and_cad_check.md), [Battery Adapter Photos](../../../../reference/pod/battery_adapter/photos/)
 
 ---
 
@@ -36,7 +36,7 @@ The removable indoor drive pod houses the brushed gearmotor, Ridgid 18V battery 
 - **Conformal L-Shaped Cartridge (`ElectronicsCartridge_ABS` + `ElectronicsCartridge_Door_ABS`):**
   - Slides into the pod's `+X` front bay (`5 × #8-32` CSK screws into brass heat-set inserts in an `8.5 mm` monolithic collar); wire-free front service door (`5 × #6-32` CSK screws into `Ø8.5 mm` OD brass insert bosses).
   - Houses `Cytron MD20A`, `M5Stack ATOM Lite`, `DFR0831` 5V buck converter, power-latch / `Vbat` sense circuitry, `30 A` inline ATC fuse holder, and `WAGO` distribution.
-- **Control Panel Plan of Record ([pod/INTERFACE.md](INTERFACE.md)):**
+- **Control Panel Plan of Record ([shared/INTERFACE.md](../../../../shared/INTERFACE.md)):**
   - **No rocker switch.** Operator controls are **PRC-1 BLE remote** (`Vol+`/`Vol-` momentary Fwd/Rev, `Fwd`/`Rev` 8-step speed presets) plus panel-mounted **Power pushbutton (`GPIO 21`)**, **BT Pair pushbutton (`GPIO 25`)**, **Power LED (`GPIO 22`)**, and **BT LED (`GPIO 19`)** with external self-latching power cutoff (`GPIO 23` `PWR_HOLD`) and `Vbat` low-voltage cutoff (`GPIO 33`).
   - > **Open CAD Follow-Up:** `system/cad/build_v6_crown_drive.py` still carries the legacy `RockerSwitch_FWD_OFF_REV` (`29 × 21 mm`) front-panel cutout placeholder. Update this cutout to the PoR Power/BT pushbuttons and LEDs before final pod STL export.
 

@@ -1,0 +1,85 @@
+@prefix pc:   <https://ordak.github.io/poolcover/ontology#> .
+@prefix req:  <https://ordak.github.io/poolcover/requirements#> .
+@prefix sol:  <https://ordak.github.io/poolcover/solutions/crown_gear#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# =============================================================================
+# Solution 1: 90-Degree Face/Crown Gear Drive (Current Plan of Record)
+# =============================================================================
+
+sol:CrownGear a pc:Solution ;
+    rdfs:label "Crown Gear Drive"@en ;
+    pc:status pc:PoR ;
+    pc:drivetrainType "90-deg 55T ASA Crown Gear / 11T ABS Spur Pinion (5:1)" ;
+    pc:summary "Vertical MY1016Z motor pod hanging directly below the reel axis, driving a 55T ASA crown gear backed by twin S608-2RS thrust rollers on an in-plane 1 in aluminum crossbar."@en ;
+    pc:hasLiveRevision sol:RevV6 .
+
+sol:RevV6 a pc:LiveRevision ;
+    rdfs:label "Crown Gear v6 (Steel-Backed Docking)"@en ;
+    pc:revNumber "v6" ;
+    pc:readiness pc:InProgress ;
+    pc:summary "Upgrades v5 with 100% steel-to-aluminum latch catch L-brackets (316 SS), 0-deg 3/8 in cylindrical 316 SS alignment pins, lower pitch compression bumpers, and interior pod latch backing plates. Pending front-panel cutout update from legacy rocker switch to Power/BT buttons & LEDs."@en ;
+    pc:specRef "solutions/crown_gear/rev_v6/spec.md" ;
+    pc:cadPath "solutions/crown_gear/rev_v6/cad/pool_cover_reel_drive_v6_crown.FCStd" ;
+    pc:cadScriptPath "solutions/crown_gear/rev_v6/cad/build_v6_crown_drive.py" ;
+    pc:bomPath "solutions/crown_gear/rev_v6/bom.md" ;
+    pc:femSummaryPath "solutions/crown_gear/rev_v6/fem/README.md" ;
+    pc:usesReference "reference/pod/motor_my1016z/MY1016Z_24V_250W_75RPM_spec_and_cad_check.md" ;
+    pc:usesShared "shared/INTERFACE.md" ;
+    pc:gearRatio "5:1" ;
+    pc:peakTorqueNm "100.0"^^xsd:decimal ;
+    pc:minSafetyFactor "1.80"^^xsd:decimal ;
+    pc:podMassKg "4.9"^^xsd:decimal ;
+    pc:printVolumeCm3 "4785"^^xsd:integer ;
+    pc:hasVerification
+        sol:V6_REQ001, sol:V6_REQ002, sol:V6_REQ003, sol:V6_REQ004,
+        sol:V6_REQ005, sol:V6_REQ006, sol:V6_REQ007, sol:V6_REQ008 .
+
+sol:V6_REQ001 a pc:Verification ;
+    pc:forRequirement req:REQ_001 ;
+    pc:verificationStatus pc:Satisfied ;
+    pc:evidencePath "solutions/crown_gear/rev_v6/spec.md" ;
+    pc:notes "5:1 reduction on MY1016Z at 18V (~56 RPM motor -> ~11 RPM reel)." .
+
+sol:V6_REQ002 a pc:Verification ;
+    pc:forRequirement req:REQ_002 ;
+    pc:verificationStatus pc:Satisfied ;
+    pc:evidencePath "solutions/crown_gear/rev_v6/spec.md" ;
+    pc:notes "FactoryWheelStubAdapter_ASA with 5/16 in quick-release clevis pin accepts factory 12.5 in VINGLI handwheel in seconds." .
+
+sol:V6_REQ003 a pc:Verification ;
+    pc:forRequirement req:REQ_003 ;
+    pc:verificationStatus pc:Satisfied ;
+    pc:evidencePath "solutions/crown_gear/rev_v6/fem/README.md" ;
+    pc:notes "CalculiX 3D FEM @ 100 N*m: CrownGear SF = 2.3x (-0.074 mm axial sep), Pinion SF = 1.8-2.4x, Shaft SF = 3.0-3.8x, Pod 71k-node SF = 1.89x worst-case 1-hand 3g jerk." .
+
+sol:V6_REQ004 a pc:Verification ;
+    pc:forRequirement req:REQ_004 ;
+    pc:verificationStatus pc:Satisfied ;
+    pc:evidencePath "solutions/crown_gear/rev_v6/design_rationale.md" ;
+    pc:notes "Outdoor module is 100% UV ASA + 6063-T5 Al + 316 SS + PTFE; indoor pod docks horizontally on steel pins & 316 SS latch brackets." .
+
+sol:V6_REQ005 a pc:Verification ;
+    pc:forRequirement req:REQ_005 ;
+    pc:verificationStatus pc:Satisfied ;
+    pc:evidencePath "solutions/crown_gear/rev_v6/spec.md" ;
+    pc:notes "Largest printed part is CrownGearShroud_ASA at Ø347.0 mm (fits 350 mm Kobra S1 Max bed)." .
+
+sol:V6_REQ006 a pc:Verification ;
+    pc:forRequirement req:REQ_006 ;
+    pc:verificationStatus pc:Partial ;
+    pc:evidencePath "shared/INTERFACE.md" ;
+    pc:notes "Interface spec & PRC-1 POC complete; production m5atom firmware and front-panel button/LED CAD cutout update pending." .
+
+sol:V6_REQ007 a pc:Verification ;
+    pc:forRequirement req:REQ_007 ;
+    pc:verificationStatus pc:Partial ;
+    pc:evidencePath "shared/INTERFACE.md" ;
+    pc:notes "Interface spec defined; power-latch/Vbat schematic and pod front-panel pushbutton cutout update pending." .
+
+sol:V6_REQ008 a pc:Verification ;
+    pc:forRequirement req:REQ_008 ;
+    pc:verificationStatus pc:Satisfied ;
+    pc:evidencePath "solutions/crown_gear/rev_v6/bom.md" ;
+    pc:notes "Hybrid US/Imperial SAE hardware + brass heat-set inserts on all indoor recurring service joints." .

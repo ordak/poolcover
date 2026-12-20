@@ -1,0 +1,72 @@
+@prefix pc:   <https://ordak.github.io/poolcover/ontology#> .
+@prefix ex:   <https://ordak.github.io/poolcover/existing#> .
+@prefix req:  <https://ordak.github.io/poolcover/requirements#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# =============================================================================
+# Pillar 2: Solution-Agnostic System Requirements
+# =============================================================================
+
+req:REQ_001 a pc:Requirement ;
+    pc:id "REQ-001" ;
+    rdfs:label "Motorized Reel & Unreel Operation"@en ;
+    pc:priority pc:P0 ;
+    pc:summary "Drive the VINGLI 18 ft solar pool cover reel bidirectionally (wind/reel and unwind/unreel) at controlled speed using the Ridgid 18V battery pack."@en ;
+    pc:metric "Bidirectional operation (~5-15 RPM reel speed, 50 N*m nominal)" ;
+    pc:constrainedBy ex:VingliReel, ex:Ridgid18VBattery .
+
+req:REQ_002 a pc:Requirement ;
+    pc:id "REQ-002" ;
+    rdfs:label "Quick Fallback to Manual Cranking"@en ;
+    pc:priority pc:P0 ;
+    pc:summary "Allow rapid, tool-free fallback to manual handwheel cranking (using the factory VINGLI 12.5 in handwheel) when the motor pod is removed or unpowered."@en ;
+    pc:metric "< 30 s transition to manual cranking without tools" ;
+    pc:constrainedBy ex:VingliReel .
+
+req:REQ_003 a pc:Requirement ;
+    pc:id "REQ-003" ;
+    rdfs:label "Peak Torque & Structural Safety Margin"@en ;
+    pc:priority pc:P0 ;
+    pc:summary "Withstand 100 N*m peak reel torque (2x nominal 50 N*m) without tooth skipping, frame buckling, or structural failure (minimum FEM SF >= 1.5x at peak)."@en ;
+    pc:metric "100 N*m peak reel torque; FEM SF >= 1.5x" ;
+    pc:constrainedBy ex:VingliReel, ex:ConcretePoolDeck .
+
+req:REQ_004 a pc:Requirement ;
+    pc:id "REQ-004" ;
+    rdfs:label "Poolside Durability & Removable Indoor Drive Pod"@en ;
+    pc:priority pc:P0 ;
+    pc:summary "Permanent outdoor hardware must survive UV, rain, and chlorinated pool air (ASA, 6063-T5 Al, 316 SS, PTFE); motor, battery, and electronics must detach cleanly for indoor storage."@en ;
+    pc:metric "Zero unprotected electronics or 304 SS permanently outdoors" ;
+    pc:constrainedBy ex:ConcretePoolDeck .
+
+req:REQ_005 a pc:Requirement ;
+    pc:id "REQ-005" ;
+    rdfs:label "In-House 3D Printability"@en ;
+    pc:priority pc:P0 ;
+    pc:summary "All 3D-printed parts must fit within the Anycubic Kobra S1 Max 350 x 350 x 350 mm build envelope with zero geometric interference."@en ;
+    pc:metric "Max part footprint <= 350 x 350 mm; 0.000 mm^3 CAD overlap" ;
+    pc:constrainedBy ex:KobraS1MaxPrinter .
+
+req:REQ_006 a pc:Requirement ;
+    pc:id "REQ-006" ;
+    rdfs:label "Wireless Deadman Safety & Reversal Dead-Time"@en ;
+    pc:priority pc:P0 ;
+    pc:summary "Motor runs only while operator actively holds wireless remote Fwd/Rev; immediate stop on release or BLE disconnect; hardcoded 2.0 s dead-time before direction reversal."@en ;
+    pc:metric "Momentary deadman + 2000 ms Fwd/Rev lockout" ;
+    pc:specRef "shared/INTERFACE.md" .
+
+req:REQ_007 a pc:Requirement ;
+    pc:id "REQ-007" ;
+    rdfs:label "Self-Latching Power & Low-Battery Cutoff"@en ;
+    pc:priority pc:P0 ;
+    pc:summary "Momentary Power button initiates boot hold-up; firmware asserts PWR_HOLD only if Vbat >= V_CUTOFF and cuts system power completely on sustained low voltage or user power-off."@en ;
+    pc:metric "Zero parasitic draw when off; 2-3 s debounced low-Vbat cutoff" ;
+    pc:specRef "shared/INTERFACE.md" ;
+    pc:constrainedBy ex:Ridgid18VBattery .
+
+req:REQ_008 a pc:Requirement ;
+    pc:id "REQ-008" ;
+    rdfs:label "Accessible Hardware Sourcing & Serviceability"@en ;
+    pc:priority pc:P1 ;
+    pc:summary "Standardize fasteners to readily available US/Imperial hardware (Home Depot 18-8 SS indoors, online 316 SS outdoors) with brass heat-set inserts on recurring service joints."@en ;
+    pc:metric "Standard SAE fasteners + brass inserts on service covers" .

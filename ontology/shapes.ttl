@@ -1,0 +1,136 @@
+@prefix pc:   <https://ordak.github.io/poolcover/ontology#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# =============================================================================
+# Pillar 1: ExistingEntity Shape
+# =============================================================================
+pc:ExistingEntityShape a sh:NodeShape ;
+    sh:targetClass pc:ExistingEntity ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:message "Every pc:ExistingEntity must have an rdfs:label." ;
+    ] ;
+    sh:property [
+        sh:path pc:summary ;
+        sh:minCount 1 ;
+        sh:message "Every pc:ExistingEntity must have a pc:summary." ;
+    ] .
+
+# =============================================================================
+# Pillar 2: Requirement Shape
+# =============================================================================
+pc:RequirementShape a sh:NodeShape ;
+    sh:targetClass pc:Requirement ;
+    sh:property [
+        sh:path pc:id ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^REQ-[0-9]{3}$" ;
+        sh:message "Every pc:Requirement must have a single pc:id matching REQ-###." ;
+    ] ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path pc:priority ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( pc:P0 pc:P1 pc:P2 ) ;
+        sh:message "Every pc:Requirement must declare priority pc:P0, pc:P1, or pc:P2." ;
+    ] ;
+    sh:property [
+        sh:path pc:summary ;
+        sh:minCount 1 ;
+    ] .
+
+# =============================================================================
+# Pillar 3: Solution Shape (Enforces max 2 live revisions per solution!)
+# =============================================================================
+pc:SolutionShape a sh:NodeShape ;
+    sh:targetClass pc:Solution ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path pc:status ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( pc:PoR pc:Exploring pc:Archived pc:Rejected ) ;
+    ] ;
+    sh:property [
+        sh:path pc:drivetrainType ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path pc:hasLiveRevision ;
+        sh:maxCount 2 ;
+        sh:class pc:LiveRevision ;
+        sh:message "Retention policy violated: a pc:Solution may have at most 2 pc:LiveRevision entries in HEAD. Prune older revisions to pc:ArchivedRevision with pc:gitCommit." ;
+    ] .
+
+# =============================================================================
+# LiveRevision Shape
+# =============================================================================
+pc:LiveRevisionShape a sh:NodeShape ;
+    sh:targetClass pc:LiveRevision ;
+    sh:property [
+        sh:path pc:revNumber ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path pc:readiness ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( pc:Concept pc:InProgress pc:ReadyToPrint ) ;
+    ] ;
+    sh:property [
+        sh:path pc:summary ;
+        sh:minCount 1 ;
+    ] .
+
+# =============================================================================
+# ArchivedRevision Shape (Must preserve git history pointer)
+# =============================================================================
+pc:ArchivedRevisionShape a sh:NodeShape ;
+    sh:targetClass pc:ArchivedRevision ;
+    sh:property [
+        sh:path pc:revNumber ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path pc:gitCommit ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[0-9a-f]{7,40}$" ;
+        sh:message "Every pc:ArchivedRevision must record a valid hex pc:gitCommit SHA (7-40 chars)." ;
+    ] ;
+    sh:property [
+        sh:path pc:summary ;
+        sh:minCount 1 ;
+    ] .
+
+# =============================================================================
+# Verification Shape
+# =============================================================================
+pc:VerificationShape a sh:NodeShape ;
+    sh:targetClass pc:Verification ;
+    sh:property [
+        sh:path pc:forRequirement ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pc:Requirement ;
+    ] ;
+    sh:property [
+        sh:path pc:verificationStatus ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( pc:Satisfied pc:Partial pc:Open pc:Failed pc:Waived ) ;
+    ] .

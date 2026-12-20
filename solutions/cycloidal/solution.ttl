@@ -1,0 +1,13 @@
+@prefix pc:   <https://ordak.github.io/poolcover/ontology#> .
+@prefix sol:  <https://ordak.github.io/poolcover/solutions/cycloidal#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# =============================================================================
+# Solution 3: Cycloidal Drive (Candidate Under Investigation)
+# =============================================================================
+
+sol:Cycloidal a pc:Solution ;
+    rdfs:label "Cycloidal Drive"@en ;
+    pc:status pc:Exploring ;
+    pc:drivetrainType "Coaxial Single/Dual-Stage Cycloidal Reducer" ;
+    pc:summary "Candidate high-ratio, coaxial cycloidal reducer offering high shock-load capacity across multiple engaged pins and compact radial footprint compared to a Ø332 mm bull/crown gear."@en .

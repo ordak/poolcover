@@ -1,0 +1,13 @@
+@prefix pc:   <https://ordak.github.io/poolcover/ontology#> .
+@prefix sol:  <https://ordak.github.io/poolcover/solutions/herringbone_inline#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# =============================================================================
+# Solution 2: Herringbone Inline Gear Drive (Candidate Under Investigation)
+# =============================================================================
+
+sol:HerringboneInline a pc:Solution ;
+    rdfs:label "Herringbone Inline Gear Drive"@en ;
+    pc:status pc:Exploring ;
+    pc:drivetrainType "Parallel-Axis Double-Helical (Herringbone) Spur Reduction" ;
+    pc:summary "Candidate inline/parallel-axis herringbone gearset to eliminate the 308 N axial separating thrust inherent to 90-deg face/crown gears, potentially simplifying rear backup support and improving tooth contact ratio."@en .

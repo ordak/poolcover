@@ -1,0 +1,126 @@
+@prefix pc:   <https://ordak.github.io/poolcover/ontology#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ordak.github.io/poolcover/ontology> a owl:Ontology ;
+    rdfs:label "Pool Cover Motorized Reel Drive Systems Ontology"@en ;
+    rdfs:comment "Lightweight RDFS/OWL vocabulary separating (1) prior-existing context, (2) solution-agnostic system requirements, and (3) competing drivetrain solutions & revisions."@en .
+
+# =============================================================================
+# Pillar 1: Prior-Existing Physical Context (Immutable World)
+# =============================================================================
+pc:ExistingEntity a owl:Class ;
+    rdfs:label "Prior-Existing Entity"@en ;
+    rdfs:comment "A pre-existing physical artifact, environment, or tool that solutions must interface with or fit within."@en .
+
+pc:PhysicalInterface a owl:Class ;
+    rdfs:label "Physical Interface"@en ;
+    rdfs:comment "A concrete mechanical, dimensional, or environmental interface exposed by a prior-existing entity."@en .
+
+# =============================================================================
+# Pillar 2: Solution-Agnostic System Requirements
+# =============================================================================
+pc:Requirement a owl:Class ;
+    rdfs:label "System Requirement"@en ;
+    rdfs:comment "A solution-agnostic functional, safety, structural, or usability requirement."@en .
+
+pc:Priority a owl:Class ;
+    rdfs:label "Requirement Priority"@en .
+pc:P0 a pc:Priority ; rdfs:label "P0 (Must-Have / Blocking)"@en .
+pc:P1 a pc:Priority ; rdfs:label "P1 (High Priority)"@en .
+pc:P2 a pc:Priority ; rdfs:label "P2 (Nice-to-Have)"@en .
+
+# =============================================================================
+# Pillar 3: Competing Solutions & Revision History
+# =============================================================================
+pc:Solution a owl:Class ;
+    rdfs:label "Drivetrain Solution"@en ;
+    rdfs:comment "A distinct mechanical architecture candidate (e.g., crown gear, herringbone inline, cycloidal)."@en .
+
+pc:SolutionStatus a owl:Class ;
+    rdfs:label "Solution Status"@en .
+pc:PoR       a pc:SolutionStatus ; rdfs:label "Plan of Record (Active Primary)"@en .
+pc:Exploring a pc:SolutionStatus ; rdfs:label "Under Investigation"@en .
+pc:Archived  a pc:SolutionStatus ; rdfs:label "Archived / Shelved"@en .
+pc:Rejected  a pc:SolutionStatus ; rdfs:label "Rejected"@en .
+
+pc:Revision a owl:Class ;
+    rdfs:label "Solution Revision"@en .
+
+pc:LiveRevision a owl:Class ;
+    rdfs:subClassOf pc:Revision ;
+    rdfs:label "Live Revision"@en ;
+    rdfs:comment "A solution iteration currently checked into HEAD (capped at max 2 live revisions per solution)."@en .
+
+pc:ArchivedRevision a owl:Class ;
+    rdfs:subClassOf pc:Revision ;
+    rdfs:label "Archived Revision"@en ;
+    rdfs:comment "A historical solution iteration pruned from HEAD but preserved in git history via pc:gitCommit."@en .
+
+pc:Readiness a owl:Class ;
+    rdfs:label "Revision Readiness"@en .
+pc:Concept      a pc:Readiness ; rdfs:label "Concept / Sizing"@en .
+pc:InProgress   a pc:Readiness ; rdfs:label "In-Progress CAD/FEM"@en .
+pc:ReadyToPrint a pc:Readiness ; rdfs:label "Ready to Print / Build"@en .
+
+# =============================================================================
+# Verification & Trade-Study Evidence
+# =============================================================================
+pc:Verification a owl:Class ;
+    rdfs:label "Requirement Verification"@en ;
+    rdfs:comment "Links a Solution Revision to a Requirement with status and supporting evidence."@en .
+
+pc:VerificationStatus a owl:Class ;
+    rdfs:label "Verification Status"@en .
+pc:Satisfied a pc:VerificationStatus ; rdfs:label "Satisfied"@en .
+pc:Partial   a pc:VerificationStatus ; rdfs:label "Partially Satisfied / Follow-Up Open"@en .
+pc:Open      a pc:VerificationStatus ; rdfs:label "Open / Not Yet Evaluated"@en .
+pc:Failed    a pc:VerificationStatus ; rdfs:label "Failed"@en .
+pc:Waived    a pc:VerificationStatus ; rdfs:label "Waived"@en .
+
+# =============================================================================
+# Properties
+# =============================================================================
+pc:id                a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:summary           a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:metric            a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:value             a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:priority          a owl:ObjectProperty   ; rdfs:domain pc:Requirement ; rdfs:range pc:Priority .
+pc:constrainedBy     a owl:ObjectProperty   ; rdfs:domain pc:Requirement ; rdfs:range pc:ExistingEntity .
+pc:hasInterface      a owl:ObjectProperty   ; rdfs:domain pc:ExistingEntity ; rdfs:range pc:PhysicalInterface .
+
+pc:status            a owl:ObjectProperty   ; rdfs:domain pc:Solution ; rdfs:range pc:SolutionStatus .
+pc:drivetrainType    a owl:DatatypeProperty ; rdfs:domain pc:Solution ; rdfs:range xsd:string .
+pc:hasLiveRevision   a owl:ObjectProperty   ; rdfs:domain pc:Solution ; rdfs:range pc:LiveRevision .
+pc:hasArchivedRevision a owl:ObjectProperty ; rdfs:domain pc:Solution ; rdfs:range pc:ArchivedRevision .
+
+pc:revNumber         a owl:DatatypeProperty ; rdfs:domain pc:Revision ; rdfs:range xsd:string .
+pc:readiness         a owl:ObjectProperty   ; rdfs:domain pc:LiveRevision ; rdfs:range pc:Readiness .
+pc:gitCommit         a owl:DatatypeProperty ; rdfs:domain pc:ArchivedRevision ; rdfs:range xsd:string .
+pc:supersededBy      a owl:ObjectProperty   ; rdfs:domain pc:ArchivedRevision ; rdfs:range pc:Revision .
+
+# Repo-relative file path properties (checked on disk by ontology/validate.py)
+pc:repoPath          a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:specRef           a owl:DatatypeProperty ; rdfs:subPropertyOf pc:repoPath ; rdfs:range xsd:string .
+pc:cadPath           a owl:DatatypeProperty ; rdfs:subPropertyOf pc:repoPath ; rdfs:range xsd:string .
+pc:cadScriptPath     a owl:DatatypeProperty ; rdfs:subPropertyOf pc:repoPath ; rdfs:range xsd:string .
+pc:bomPath           a owl:DatatypeProperty ; rdfs:subPropertyOf pc:repoPath ; rdfs:range xsd:string .
+pc:femSummaryPath    a owl:DatatypeProperty ; rdfs:subPropertyOf pc:repoPath ; rdfs:range xsd:string .
+pc:evidencePath      a owl:DatatypeProperty ; rdfs:subPropertyOf pc:repoPath ; rdfs:range xsd:string .
+pc:usesReference     a owl:DatatypeProperty ; rdfs:subPropertyOf pc:repoPath ; rdfs:range xsd:string .
+pc:usesShared        a owl:DatatypeProperty ; rdfs:subPropertyOf pc:repoPath ; rdfs:range xsd:string .
+
+# Quantitative trade-study metrics on revisions
+pc:gearRatio         a owl:DatatypeProperty ; rdfs:domain pc:Revision ; rdfs:range xsd:string .
+pc:peakTorqueNm      a owl:DatatypeProperty ; rdfs:domain pc:Revision ; rdfs:range xsd:decimal .
+pc:minSafetyFactor   a owl:DatatypeProperty ; rdfs:domain pc:Revision ; rdfs:range xsd:decimal .
+pc:podMassKg         a owl:DatatypeProperty ; rdfs:domain pc:Revision ; rdfs:range xsd:decimal .
+pc:printVolumeCm3    a owl:DatatypeProperty ; rdfs:domain pc:Revision ; rdfs:range xsd:integer .
+
+# Verification links
+pc:hasVerification   a owl:ObjectProperty   ; rdfs:domain pc:LiveRevision ; rdfs:range pc:Verification .
+pc:forRequirement    a owl:ObjectProperty   ; rdfs:domain pc:Verification ; rdfs:range pc:Requirement .
+pc:verificationStatus a owl:ObjectProperty  ; rdfs:domain pc:Verification ; rdfs:range pc:VerificationStatus .
+pc:notes             a owl:DatatypeProperty ; rdfs:range xsd:string .

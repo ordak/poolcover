@@ -1,0 +1,29 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_test")
+
+py_test(
+    name = "validate_test",
+    srcs = ["validate.py"],
+    main = "validate.py",
+    data = [
+        "schema.ttl",
+        "shapes.ttl",
+        "//existing:all_files",
+        "//requirements:all_files",
+        "//solutions:all_files",
+        "//shared:all_files",
+        "//reference:all_files",
+    ],
+    deps = [
+        "@pypi//rdflib",
+        "@pypi//pyshacl",
+    ],
+)
+
+py_binary(
+    name = "trade_study",
+    srcs = ["trade_study.py"],
+    main = "trade_study.py",
+    deps = [
+        "@pypi//rdflib",
+    ],
+)

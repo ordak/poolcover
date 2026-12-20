@@ -1,0 +1,5 @@
+filegroup(
+    name = "all_files",
+    srcs = glob(["**"], exclude = ["BUILD.bazel", "**/.pio/**", "**/BUILD.bazel"]),
+    visibility = ["//ontology:__pkg__"],
+)

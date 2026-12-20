@@ -1,6 +1,6 @@
 # Motor Pod Bill of Materials (BOM) — `v6`
 
-Covers `Indoor_Vertical_Pod_ABS`, `MotorCradle_Hatch_ABS`, `Pinion_11T_Spur_ABS`, `ElectronicsCartridge_ABS`, `ElectronicsCartridge_Door_ABS`, drivetrain hardware, and pod-level electrical components aligned with [pod/INTERFACE.md](INTERFACE.md). Rolled up by [system/bom.md](../system/bom.md).
+Covers `Indoor_Vertical_Pod_ABS`, `MotorCradle_Hatch_ABS`, `Pinion_11T_Spur_ABS`, `ElectronicsCartridge_ABS`, `ElectronicsCartridge_Door_ABS`, drivetrain hardware, and pod-level electrical components aligned with [shared/INTERFACE.md](../../../../shared/INTERFACE.md). Rolled up by [bom.md](../bom.md).
 
 ---
 
@@ -10,7 +10,7 @@ Covers `Indoor_Vertical_Pod_ABS`, `MotorCradle_Hatch_ABS`, `Pinion_11T_Spur_ABS`
 |---|---|---|---:|---|
 | ✅ Ordered | **Gearmotor** | `MY1016Z` 24V 250W 75 RPM brushed gearmotor (`Ø17 mm` keyed shaft) | 1 | Run at 18V; verify `6 × 6 mm` steel key is included in box |
 | ✅ Ordered | **Battery Adapter** | TerraFirma Ridgid 18V 6-hole battery adapter (`10 AWG` leads) | 1 | Mounted terminals-down on pod front face (`6 × #8-32`) |
-| ✅ Ordered | **Microcontroller** | `M5Stack ATOM Lite` (`ESP32-PICO-D4`) | 1 | `3.3 V` logic only — see [INTERFACE.md](INTERFACE.md) |
+| ✅ Ordered | **Microcontroller** | `M5Stack ATOM Lite` (`ESP32-PICO-D4`) | 1 | `3.3 V` logic only — see [shared/INTERFACE.md](../../../../shared/INTERFACE.md) |
 | ✅ Ordered | **Motor Driver** | `Cytron MD20A` (20A continuous brushed DC driver) | 1 | Mounted on cartridge rear wall (`4 × #4-40`) |
 | ✅ Ordered | **DC/DC Buck Converter** | `DFR0831` 5V buck converter (`18 V → 5 V`) | 1 | Powers ATOM Lite |
 | ✅ Ordered | **Lever Connectors** | `WAGO 221-413` 3-port lever clamps (`12–24 AWG`) | 2+ | Wire `10 AWG` TerraFirma leads directly to 30A fuse / MD20A terminals (or add `WAGO 221-613`) |
@@ -55,7 +55,7 @@ Covers `Indoor_Vertical_Pod_ABS`, `MotorCradle_Hatch_ABS`, `Pinion_11T_Spur_ABS`
 |---|---|---|---:|---|
 | ⬜ To Order | **Sealed Momentary Pushbuttons (Power & BT Pair)** | IP65/IP67 panel-mount momentary NO switches | 2 | `GPIO 21` (Power / boot hold-up) and `GPIO 25` (BT Pair) — **replaces legacy rocker switch** |
 | ⬜ To Order | **Panel-Mount Indicator LEDs (Power & BT)** | IP65/IP67 panel-mount LEDs + `220–330 Ω` series resistors | 2 | `GPIO 22` (Power LED) and `GPIO 19` (Bluetooth LED) |
-| ⬜ To Order | **Power-Latch & `Vbat` Sense Subcircuit** | High-side FET switch, RC boot hold-up (`~1.0–1.5 s`), `Vbat` resistor divider (`≤ 3.0 V` @ max `Vbat`) + `0.1 µF` filter cap | 1 set | `GPIO 23` (`PWR_HOLD`) & `GPIO 33` (`Vbat` ADC) — see [pod/electronics/](electronics/) |
+| ⬜ To Order | **Power-Latch & `Vbat` Sense Subcircuit** | High-side FET switch, RC boot hold-up (`~1.0–1.5 s`), `Vbat` resistor divider (`≤ 3.0 V` @ max `Vbat`) + `0.1 µF` filter cap | 1 set | `GPIO 23` (`PWR_HOLD`) & `GPIO 33` (`Vbat` ADC) — see [shared/electronics/](../../../../shared/electronics/) |
 | ⬜ To Order | **Waterproof Inline `30 A` ATC Fuse Holder + Fuses** | `10–12 AWG` leads + `30 A` ATC blade fuses | 1 + 5 fuses | Mounted on electronics cartridge floor |
 | ⬜ To Order | **High-Current Power Disconnect / E-Stop** | Rated `>= 30 A` DC (e.g., Anderson/XT60 or disconnect switch) | 1 | Physical battery-bus LOTO disconnect |
 | ⬜ To Order | **`12 AWG` Silicone/XLPE Wire** | Red & Black (`>= 30 A` ampacity) | 5 ft each | Battery → 30A fuse → power FET → MD20A → MY1016Z |

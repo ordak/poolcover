@@ -1,0 +1,38 @@
+@prefix pc:   <https://ordak.github.io/poolcover/ontology#> .
+@prefix ex:   <https://ordak.github.io/poolcover/existing#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# =============================================================================
+# Pillar 1: Prior-Existing Physical Context (Immutable World)
+# =============================================================================
+
+ex:VingliReel a pc:ExistingEntity ;
+    rdfs:label "VINGLI 18 ft Solar Pool Cover Reel (G26000406)"@en ;
+    pc:summary "Existing residential solar pool cover reel with Ø3 in (76.0 mm) aluminum tube, Ø1.5 in (38.1 mm) plastic end-stub (76.2 mm long), Z = 410.0 mm shaft centerline, and 12.5 in factory manual handwheel."@en ;
+    pc:specRef "reference/system/vingli/VINGLI_G26000406_reference.md" ;
+    pc:hasInterface ex:VingliEndStub, ex:VingliAxisHeight, ex:VingliFactoryHandwheel .
+
+ex:VingliEndStub a pc:PhysicalInterface ;
+    rdfs:label "VINGLI Ø1.5 in Plastic End-Stub"@en ;
+    pc:value "Ø38.1 mm OD x 76.2 mm length (Y = -20.0..+56.2 mm)" .
+
+ex:VingliAxisHeight a pc:PhysicalInterface ;
+    rdfs:label "Reel Shaft Centerline Height"@en ;
+    pc:value "Z = 410.0 mm above pool deck (matches opposite factory stand)" .
+
+ex:VingliFactoryHandwheel a pc:PhysicalInterface ;
+    rdfs:label "VINGLI 12.5 in Manual Handwheel"@en ;
+    pc:value "Slides onto Ø38.1 mm stub; pinned via 5/16 in cross-hole" .
+
+ex:ConcretePoolDeck a pc:ExistingEntity ;
+    rdfs:label "Concrete Pool Deck & Outdoor Environment"@en ;
+    pc:summary "Chlorinated pool air, direct UV exposure, rain/splash, and sloped concrete deck requiring 316 stainless steel anchors and shimming."@en .
+
+ex:Ridgid18VBattery a pc:ExistingEntity ;
+    rdfs:label "Ridgid 18V Power Tool Battery Pack (up to 8.0 Ah MAX Output)"@en ;
+    pc:summary "Existing rechargeable 18V Li-Ion power source (82 x 82 x 125 mm, ~1.1 kg) interfaced via TerraFirma 6-hole adapter with 10 AWG leads."@en ;
+    pc:specRef "reference/pod/battery_adapter/photos/PXL_20261215_025109702.jpg" .
+
+ex:KobraS1MaxPrinter a pc:ExistingEntity ;
+    rdfs:label "Anycubic Kobra S1 Max 3D Printer"@en ;
+    pc:summary "In-house FDM printer with 350 x 350 x 350 mm build volume and 0.4 mm nozzle, supporting ASA and ABS."@en .

@@ -1,6 +1,6 @@
 # System Specification — Pool Cover Motorized Reel Drive (`v6`)
 
-**Target Reel:** VINGLI 18 ft Solar Pool Cover Reel (`Ø3"` / `76.0 mm` aluminum tube + `Ø1.5"` / `38.1 mm` plastic end-stub, `76.2 mm` long) — see [VINGLI Reference](../reference/system/vingli/VINGLI_G26000406_reference.md)  
+**Target Reel:** VINGLI 18 ft Solar Pool Cover Reel (`Ø3"` / `76.0 mm` aluminum tube + `Ø1.5"` / `38.1 mm` plastic end-stub, `76.2 mm` long) — see [VINGLI Reference](../../../reference/system/vingli/VINGLI_G26000406_reference.md)  
 **Target 3D Printer:** Anycubic Kobra S1 Max (`350 × 350 × 350 mm` build volume, `0.4 mm` nozzle)  
 **Master CAD Assembly:** [pool_cover_reel_drive_v6_crown.FCStd](cad/pool_cover_reel_drive_v6_crown.FCStd)  
 **Parametric Builder:** [build_v6_crown_drive.py](cad/build_v6_crown_drive.py)
@@ -19,7 +19,7 @@ The device splits into a **permanent outdoor mechanical frame** and a **removabl
    - **v6 Steel-Backed Docking Interface:** `1/8"` 316 SS latch catch L-brackets (`LatchCatchBrackets_316SS`), 0° cylindrical `3/8"` 316 SS alignment pins (`AlignmentPins_316SS`), and lower compression bumpers (`LowerPitchBumpers_ASA`).
 2. **Removable Indoor Drive Pod (`Indoor_Vertical_Pod_ABS`):**
    - Stored indoors out of UV, rain, and chlorinated pool air (`~4.8–5.0 kg` loaded).
-   - Detailed in [pod/spec.md](../pod/spec.md) and [pod/INTERFACE.md](../pod/INTERFACE.md).
+   - Detailed in [pod/spec.md](pod/spec.md) and [shared/INTERFACE.md](../../../shared/INTERFACE.md).
 
 ---
 
@@ -43,7 +43,7 @@ The device splits into a **permanent outdoor mechanical frame** and a **removabl
 | **Peak Tooth Loads (`100 N·m`)** | Tangential `F_t = 661 N` (`±X`), Axial separating thrust `F_a = 308 N` (`-Y` crown / `+Y` pinion), Resultant `F_res = 729 N` |
 | **Motor** | MY1016Z `24V 250W 75 RPM` brushed gearmotor (`Ø17 mm` keyed shaft) driven at `18 V` nominal (~`56 RPM` motor → ~`11 RPM` reel) |
 | **Power Source** | Ridgid 18V battery pack (up to 8.0 Ah MAX Output) via TerraFirma 6-hole adapter (`10 AWG` leads) |
-| **Control PoR** | Wireless PRC-1 BLE remote + M5Atom Lite + momentary Power/BT pushbuttons & self-latching power cutoff — see [pod/INTERFACE.md](../pod/INTERFACE.md) |
+| **Control PoR** | Wireless PRC-1 BLE remote + M5Atom Lite + momentary Power/BT pushbuttons & self-latching power cutoff — see [shared/INTERFACE.md](../../../shared/INTERFACE.md) |
 
 ---
 
